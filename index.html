@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>&iexcl;Feliz Cumplea&ntilde;os, Lesly!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght=300;400;600&family=Great+Vibes&family=Montserrat:wght=300&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --dark-bg: #070514;             
+            --nebula-purple: #1e0b36;       
+            --nebula-rose: #3a1c3f;         
+            --glass-card: rgba(12, 7, 25, 0.45); 
+            --gold-elegant: #ffd580;        
+            --gold-glow: #e5b858;
+            --text-light: #f7f4f9;          
+            --rose-glow: #ffb7d5;           
+        }
+
+        body { 
+            margin: 0; padding: 0; 
+            background-color: var(--dark-bg); 
+            background-image: radial-gradient(circle at 30% 20%, #4a154b 0%, transparent 40%),
+                              radial-gradient(circle at 80% 70%, #200b3b 0%, transparent 50%),
+                              radial-gradient(circle at 50% 50%, var(--nebula-purple) 0%, var(--dark-bg) 100%);
+            font-family: 'Cormorant Garamond', serif; 
+            color: var(--text-light); 
+            overflow-x: hidden; 
+            min-height: 100vh; 
+            perspective: 1000px;
+            position: relative; 
+        }
+
+        /* --- CIELO ESTRELLADO EXTENDIDO --- */
+        #stars-container {
+            position: absolute; 
+            top: 0; left: 0; 
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1; 
+        }
+        .star {
+            position: absolute;
+            border-radius: 50%;
+            animation: twinkle ease-in-out infinite;
+            opacity: 0;
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; transform: scale(0.4); }
+            50% { opacity: 1; transform: scale(1.3); box-shadow: 0 0 12px var(--gold-glow), 0 0 4px #fff; }
+        }
+
+        /* --- ESTRELLAS FUGACES --- */
+        .shooting-star {
+            position: absolute;
+            left: 0; top: 0;
+            width: 4px;
+            height: 4px;
+            background: linear-gradient(-45deg, #fff, rgba(255,183,213,0));
+            border-radius: 999px;
+            filter: drop-shadow(0 0 6px var(--rose-glow));
+            animation: shooting linear forwards;
+            pointer-events: none;
+            opacity: 0;
+        }
+        @keyframes shooting {
+            0% { transform: rotate(-45deg) translateX(0) scale(0); opacity: 0; }
+            10% { opacity: 1; transform: rotate(-45deg) translateX(0) scale(1); }
+            90% { opacity: 1; }
+            100% { transform: rotate(-45deg) translateX(450px) scale(0); opacity: 0; }
+        }
+
+        /* Pantalla de carga semi-transparente estilo nebulosa */
+        #intro-overlay { 
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+            background: radial-gradient(circle at 50% 50%, rgba(30, 11, 54, 0.6) 0%, rgba(7, 5, 20, 0.85) 100%);
+            display: flex; flex-direction: column; justify-content: center; align-items: center; 
+            z-index: 3000; transition: opacity 1.5s ease; text-align: center; padding: 20px; 
+        }
+
+        .royal-title { font-family: 'Great Vibes', cursive; font-size: 5rem; color: var(--gold-elegant); margin: 10px 0; text-shadow: 0 0 25px rgba(255, 213, 128, 0.4); }
+        .age-text { font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--rose-glow); display: block; letter-spacing: 2px; text-shadow: 0 0 15px rgba(255, 183, 213, 0.3); }
+        #timer { font-family: 'Montserrat', sans-serif; font-size: 1.8rem; color: var(--text-light); letter-spacing: 4px; margin: 20px 0; font-weight: 300; }
+        
+        .open-btn { background: transparent; border: 1px solid var(--rose-glow); padding: 15px 40px; border-radius: 50px; color: var(--rose-glow); cursor: pointer; font-family: 'Cormorant Garamond'; font-size: 1.5rem; transition: 0.4s; margin-top: 20px; text-shadow: 0 0 10px rgba(255, 183, 213, 0.2); box-shadow: inset 0 0 15px rgba(255, 183, 213, 0.1); }
+        .open-btn:hover { background: var(--rose-glow); color: var(--dark-bg); box-shadow: 0 0 25px rgba(255, 183, 213, 0.7); font-weight: bold; }
+
+        .container { max-width: 650px; width: 90%; margin: 60px auto; padding: 0 20px; display: none; position: relative; z-index: 500; }
+        
+        .letter-content { 
+            background: var(--glass-card); 
+            padding: 60px; 
+            border-radius: 20px; 
+            border: 1px solid rgba(255, 183, 213, 0.25); 
+            line-height: 1.8; 
+            font-size: 1.3rem; 
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5), inset 0 0 30px rgba(255, 183, 213, 0.02); 
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8); 
+        }
+        
+        .letter-title { font-family: 'Great Vibes', cursive; font-size: 5rem; color: var(--gold-elegant); margin: 0 0 10px; text-align: center; text-shadow: 0 0 20px rgba(255, 213, 128, 0.3); }
+        .cute-divider { text-align: center; margin: 35px 0; color: var(--rose-glow); font-size: 1.5rem; opacity: 0.8; }
+
+        /* --- EMOJIS LLUVIA --- */
+        .falling { 
+            position: absolute; 
+            top: -50px; 
+            pointer-events: none; 
+            z-index: 9999; 
+            animation: fallExclusive linear forwards; 
+            user-select: none;
+            will-change: transform; 
+        }
+        @keyframes fallExclusive { 
+            0% { transform: translateY(-50px) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.7; }
+            90% { opacity: 0.7; }
+            100% { transform: translateY(calc(100% + 50px)) rotate(360deg); opacity: 0; } 
+        }
+        
+        @media (max-width: 600px) { .royal-title { font-size: 3rem; } .letter-title { font-size: 3.5rem; } .letter-content { padding: 40px 20px; } }
+    </style>
+</head>
+<body>
+
+    <!-- Elemento de Audio Oculto -->
+    <audio id="bg-music" src="https://www.dropbox.com/scl/fi/f3xhdx3y3fyrs0xgli8v2/FAKE-LOVE_256k.mp3?rlkey=up4vr3ooyn5l09wi1o8sxpd3f&st=eaeuhxw1&dl=1" loop></audio>
+
+    <div id="stars-container"></div>
+
+    <div id="intro-overlay">
+        <div style="font-size: 50px;">✨🔮🌸✨</div>
+        <h1 class="royal-title">&iexcl;Feliz Cumplea&ntilde;os!</h1>
+        <span class="age-text">13 a&ntilde;itos llenos de magia</span>
+        <div id="timer">Calculando tiempo...</div>
+        <button class="open-btn" onclick="startExperience()">Abrir tu detalle</button>
+    </div>
+
+    <div class="container" id="main">
+        <div class="letter-content">
+            <h1 class="letter-title">Para Lesly</h1>
+
+            <p>&iexcl;Feliz cumplea&ntilde;os, Lesly! 🎈🎉✨</p>
+            <p>Hoy es un d&iacute;a s&uacute;per especial porque celebras tus 13 a&ntilde;itos oficiales este 22 de junio. No quer&iacute;a dejar pasar la oportunidad de saludarte y enviarte un detalle sincero para festejar que comienzas esta etapa tan bonita. Aunque nos conocemos a la distancia y vamos paso a paso compartiendo cosas de nuestro d&iacute;a a d&iacute;a, quiero decirte que descubrir tu forma de ser ha sido una de las sorpresas m&aacute;s gratas del a&ntilde;o. &iexcl;Eres una persona genial y con una vibra incre&iacute;ble! ⭐🌸</p>
+            
+            <p>Me gusta mucho que sigamos comunicados y platicando de forma constante. Me alegra el d&iacute;a saber c&oacute;mo est&aacute;s y compartir esas conversaciones que siempre me sacan una buena sonrisa. Valoro un mont&oacute;n el contacto diario que mantenemos y aprecio la bonita confianza que paso a pasito se va construyendo entre los dos. 😊💫</p>
+            
+            <div class='cute-divider'>🪐 ★ 🌟 ✨ 🔮</div>
+            
+            <p style='color: var(--rose-glow); font-style: italic; text-align: center; text-shadow: 0 0 10px rgba(255,183,213,0.4);'>✨ Que tu camino en esta nueva etapa siempre est&eacute; lleno de luz ✨</p>
+            
+            <p>Para este a&ntilde;o que comienzas, deseo de todo coraz&oacute;n que est&eacute; completamente lleno de felicidad, amor y prosperidad. Espero que en estos 13 a&ntilde;itos que cumples hoy, las cosas se acomoden tal y como t&uacute; lo deseas, y que esa persona especial que conoces desde la primaria te d&eacute; la oportunidad que tanto esperas para que todo fluya tan lindo como quieres. Te mereces que tus ilusiones se cumplan y que alcances cada meta que te propongas.</p>
+            
+            <p>Disfruta mucho tu d&iacute;a, d&eacute;jate consentir un mont&oacute;n por tu familia y tus amigos, y nunca olvides lo valiosa, brillante y especial que eres. &iexcl;Muchas felicidades por tus 13 a&ntilde;os! 🎉🎁</p>
+            
+            <p style="margin-top: 60px; text-align: center;">Con todo mi aprecio, cari&ntilde;o y apoyo,<br>🩷✨Ilyass✨🩷 </p>
+        </div>
+    </div>
+
+    <script>
+        function generateStars() {
+            const container = document.getElementById('stars-container');
+            const starCount = 150; 
+
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + 'vw';
+                star.style.top = Math.random() * 100 + '%'; 
+                
+                const size = Math.random() * 3.5 + 1.5; 
+                star.style.width = size + 'px';
+                star.style.height = size + 'px';
+                
+                star.style.animationDuration = (Math.random() * 3 + 2.5) + 's';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                
+                star.style.backgroundColor = Math.random() > 0.25 ? '#ffd580' : '#fff';
+                container.appendChild(star);
+            }
+        }
+
+        function launchShootingStar() {
+            const container = document.getElementById('stars-container');
+            const star = document.createElement('div');
+            star.className = 'shooting-star';
+            
+            star.style.left = Math.random() * 80 + 'vw';
+            star.style.top = Math.random() * 100 + '%';
+            
+            star.style.animationDuration = (Math.random() * 1.5 + 1) + 's';
+            
+            container.appendChild(star);
+            
+            setTimeout(() => { star.remove(); }, 2500);
+
+            const nextLaunch = Math.random() * 2000 + 3000;
+            setTimeout(launchShootingStar, nextLaunch);
+        }
+
+        generateStars();
+        setTimeout(launchShootingStar, 2000);
+
+        function startExperience() {
+            const music = document.getElementById('bg-music');
+            if (music) {
+                music.play().catch(error => console.log("Interaccion requerida:", error));
+            }
+
+            document.getElementById('intro-overlay').style.opacity = '0';
+            setTimeout(() => { 
+                document.getElementById('intro-overlay').style.display = 'none'; 
+                document.getElementById('main').style.display = 'block'; 
+            }, 1000);
+        }
+
+        function createFallingItem() {
+            // Emojis codificados de forma segura para evitar roturas en GitHub
+            const items = ['\u2728', '\ud83c\udf38', '\ud83c\udf89', '\ud83d\udd2e', '\ud83d\udcab', '\ud83c\udf88', '\u2b50', '\ud83c\udfb5', '\ud83c\udf81'];
+            const drop = document.createElement('div');
+            drop.className = 'falling';
+            drop.innerText = items[Math.floor(Math.random() * items.length)];
+            drop.style.left = Math.random() * 95 + 'vw';
+            drop.style.fontSize = (Math.random() * 20 + 18) + 'px';
+            drop.style.animationDuration = (Math.random() * 6 + 6) + 's';
+            
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            drop.style.top = (scrollTop - 50) + 'px';
+            
+            document.body.appendChild(drop);
+            setTimeout(() => { drop.remove(); }, 12000);
+        }
+        setInterval(createFallingItem, 500);
+
+        function updateCountdown() {
+            const now = new Date();
+            const targetTimeZone = 'Europe/Paris'; 
+            
+            const formatter = new Intl.DateTimeFormat('en-US', {
+                timeZone: targetTimeZone,
+                year: 'numeric', month: 'numeric', day: 'numeric',
+                hour: 'numeric', minute: 'numeric', second: 'numeric', hour12: false
+            });
+            
+            const parts = formatter.formatToParts(now);
+            const tzDate = {};
+            parts.forEach(p => tzDate[p.type] = parseInt(p.value));
+            
+            const currentInTarget = new Date(tzDate.year, tzDate.month - 1, tzDate.day, tzDate.hour, tzDate.minute, tzDate.second);
+            const targetDate = new Date(2026, 5, 22, 0, 0, 0); 
+            
+            const diff = targetDate - currentInTarget;
+
+            if (diff > 0) {
+                const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const s = Math.floor((diff % (1000 * 60)) / 1000);
+                document.getElementById('timer').innerText = `Faltan: ${d}d ${h}h ${m}m ${s}s`;
+            } else {
+                document.getElementById('timer').innerText = "&iexcl;YA ES TU D&Iacute;A! 🎂🎉";
+            }
+        }
+        
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+    </script>
+</body>
+</html>
